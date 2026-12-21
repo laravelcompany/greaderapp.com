@@ -21,8 +21,7 @@ for (const file of (await files('dist')).filter(f=>f.endsWith('.html'))) {
   console.warn(`LEGACY OPEN ${name}: ${structural.join('; ')}`);
  }
  else errors.push(...structural);
- const isHome = name === 'index.html';
- if (html.includes('id="lc-popup-card"') !== isHome) errors.push('LeadsCaptain promotion must appear on homepage only');
+ if (/id=["']?lc-(?:popup|net)-card\b/i.test(html)) errors.push('LeadsCaptain promotion must not appear on any page');
  if (name.startsWith('blog/') && !html.includes('Laravel Company editorial team')) errors.push('visible editorial credit required');
  if (name === 'reviews.html' && /<blockquote|reviewRating|aggregateRating/.test(html)) errors.push('team directory must not fabricate testimonials or ratings');
  if(errors.length) { failures++; console.error(`${name}: ${errors.join('; ')}`); }

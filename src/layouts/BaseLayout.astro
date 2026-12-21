@@ -14,7 +14,6 @@ const canonicalPath = Astro.url.pathname.replace(/\/index\.html$/, "/").replace(
 const canonical = new URL(canonicalPath, Astro.site ?? Astro.url.origin);
 const origin = Astro.site ?? Astro.url.origin;
 const ogImage = new URL(image, origin);
-import LeadscaptainPopup from '../components/LeadscaptainPopup.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -66,7 +65,7 @@ import LeadscaptainPopup from '../components/LeadscaptainPopup.astro';
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main"><slot />
-  {canonicalPath === "/" && <LeadscaptainPopup />}</main>
+  </main>
     <Footer />
   </body>
 </html>
